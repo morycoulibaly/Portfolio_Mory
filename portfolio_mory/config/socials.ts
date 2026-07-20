@@ -16,14 +16,14 @@ export const SocialLinks: SocialInterface[] = [
   },
   {
     name: "LinkedIn",
-    username: "Mory Coulibaly",
+    username: "Fanzégué Mory Coulibaly",
     icon: Icons.linkedin,
-    link: "https://www.linkedin.com/in/fanzegue-mory-coulibaly-ab091b399",
+    link: "https://www.linkedin.com/in/fanzegue-mory-coulibaly",
   },
   {
-    name: "Gmail",
-    username: "mory.coulibaly",
+    name: "Email",
+    username: "mory.coulibaly@epitech.eu",
     icon: Icons.gmail,
-    link: "mailto:coulibalymory021@gmail.com",
+    link: "mailto:mory.coulibaly@epitech.eu",
   },
 ];

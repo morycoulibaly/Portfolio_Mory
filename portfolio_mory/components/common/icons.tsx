@@ -49,10 +49,13 @@ import {
   SiBootstrap,
   SiCss3,
   SiExpress,
+  SiFirebase,
+  SiFlask,
   SiGmail,
   SiGraphql,
   SiHtml5,
   SiJavascript,
+  SiLaravel,
   SiLinkedin,
   SiMongodb,
   SiMui,
@@ -61,11 +64,13 @@ import {
   SiNetlify,
   SiNextdotjs,
   SiNodedotjs,
+  SiPrisma,
   SiReact,
   SiRedux,
   SiSocketdotio,
   SiTailwindcss,
   SiTypescript,
+  SiVuedotjs,
   SiX,
 } from "react-icons/si";
 
@@ -110,9 +115,12 @@ export const Icons = {
   bootstrap: SiBootstrap,
   css3: SiCss3,
   express: SiExpress,
+  firebase: SiFirebase,
+  flask: SiFlask,
   graphql: SiGraphql,
   html5: SiHtml5,
   javascript: SiJavascript,
+  laravel: SiLaravel,
   mongodb: SiMongodb,
   mui: SiMui,
   mysql: SiMysql,
@@ -120,11 +128,13 @@ export const Icons = {
   netlify: SiNetlify,
   nextjs: SiNextdotjs,
   nodejs: SiNodedotjs,
+  prisma: SiPrisma,
   react: SiReact,
   redux: SiRedux,
   socketio: SiSocketdotio,
   tailwindcss: SiTailwindcss,
   typescript: SiTypescript,
+  vuejs: SiVuedotjs,
   gmail: SiGmail,
   twitter: SiX,
   linkedin: SiLinkedin,
@@ -163,10 +173,10 @@ export const Icons = {
           className="tick"
           fill="none"
           stroke="currentColor"
-          stroke-width="4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-miterlimit="10"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeMiterlimit="10"
           d="M14 27l5.917 4.917L34 17"
         />
       </svg>
