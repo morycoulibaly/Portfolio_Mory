@@ -10,85 +10,113 @@ export interface skillsInterface {
 export const skillsUnsorted: skillsInterface[] = [
   {
     name: "HTML 5",
-    description: "Structure de pages web accessibles, propres et semantiques.",
+    description: "Structure de pages web accessibles, propres et sémantiques.",
     rating: 5,
     icon: Icons.html5,
   },
   {
     name: "CSS 3",
     description:
-      "Interfaces responsives, mises en page modernes et integration UI.",
+      "Interfaces responsives, mises en page modernes et intégration UI.",
     rating: 5,
     icon: Icons.css3,
   },
   {
     name: "Javascript",
     description:
-      "Logique frontend, manipulation du DOM, appels API et interactions.",
+      "Logique frontend, manipulation du DOM, appels API et interactions dynamiques.",
     rating: 5,
     icon: Icons.javascript,
   },
   {
+    name: "Vue.js",
+    description:
+      "Développement d'interfaces progressives, réactives et maintenables avec Vue 3.",
+    rating: 5,
+    icon: Icons.vuejs,
+  },
+  {
     name: "Typescript",
     description:
-      "Developpement plus robuste avec typage statique et composants maintenables.",
+      "Développement plus robuste avec typage statique et composants maintenables.",
     rating: 4,
     icon: Icons.typescript,
   },
   {
     name: "React",
     description:
-      "Creation d'interfaces dynamiques avec composants, hooks et etat local.",
+      "Création d'interfaces dynamiques avec composants, hooks et état local.",
     rating: 4,
     icon: Icons.react,
   },
   {
-    name: "Vue.js",
+    name: "Next.js",
     description:
-      "Developpement d'interfaces progressives, reactives et maintenables.",
-    rating: 5,
-    icon: Icons.laptop,
+      "Applications React full-stack avec SSR, routing et optimisation des performances.",
+    rating: 4,
+    icon: Icons.nextjs,
   },
   {
-    name: "React Native",
-    description: "Applications mobiles cross-platform avec composants React.",
-    rating: 3,
-    icon: Icons.react,
+    name: "Tailwind CSS",
+    description:
+      "Interfaces modernes et responsives avec un workflow utility-first rapide.",
+    rating: 5,
+    icon: Icons.tailwindcss,
   },
   {
     name: "Laravel",
     description:
       "Applications web PHP, APIs REST, authentification et architecture MVC.",
     rating: 4,
-    icon: Icons.laptop,
+    icon: Icons.laravel,
   },
   {
     name: "Nest.js",
     description:
-      "APIs backend modulaires avec TypeScript, services et controllers.",
+      "APIs backend modulaires avec TypeScript, services, guards et controllers.",
     rating: 4,
     icon: Icons.nestjs,
   },
   {
     name: "Flask",
     description:
-      "APIs Python legeres, routes REST et integration avec bases de donnees.",
+      "APIs Python légères, routes REST et intégration avec bases de données.",
     rating: 3,
-    icon: Icons.laptop,
+    icon: Icons.flask,
+  },
+  {
+    name: "React Native",
+    description: "Applications mobiles cross-platform Android et iOS avec React.",
+    rating: 3,
+    icon: Icons.react,
   },
   {
     name: "MySQL",
     description:
-      "Modelisation relationnelle, requetes SQL et gestion de donnees applicatives.",
+      "Modélisation relationnelle, requêtes SQL et gestion de données applicatives.",
     rating: 4,
     icon: Icons.mysql,
   },
   {
     name: "Git",
     description:
-      "Versioning, branches, pull requests et collaboration sur GitHub.",
+      "Versioning, branches, pull requests et collaboration efficace sur GitHub.",
     rating: 4,
     icon: Icons.gitBranch,
+  },
+  {
+    name: "Prisma",
+    description:
+      "ORM TypeScript moderne pour des requêtes sûres et une modélisation de données claire.",
+    rating: 3,
+    icon: Icons.prisma,
+  },
+  {
+    name: "Firebase",
+    description:
+      "Base de données temps réel, authentification et hébergement cloud avec Firebase.",
+    rating: 3,
+    icon: Icons.firebase,
   },
 ];
 

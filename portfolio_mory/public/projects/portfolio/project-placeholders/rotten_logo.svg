@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e293b;stop-opacity:1" />
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <!-- Ambient blobs -->
+  <circle cx="150" cy="100" r="180" fill="#f43f5e" opacity="0.06" filter="url(#blur)"/>
+  <circle cx="650" cy="350" r="180" fill="#f43f5e" opacity="0.06" filter="url(#blur)"/>
+  <!-- Grid lines -->
+  <g stroke="#f43f5e" stroke-width="0.5" opacity="0.08">
+    <line x1="0" y1="75" x2="800" y2="75"/>
+    <line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="225" x2="800" y2="225"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="375" x2="800" y2="375"/>
+    <line x1="133" y1="0" x2="133" y2="450"/>
+    <line x1="266" y1="0" x2="266" y2="450"/>
+    <line x1="400" y1="0" x2="400" y2="450"/>
+    <line x1="533" y1="0" x2="533" y2="450"/>
+    <line x1="666" y1="0" x2="666" y2="450"/>
+  </g>
+  <!-- Card -->
+  <rect x="200" y="120" width="400" height="210" rx="20" fill="#f43f5e" fill-opacity="0.07" stroke="#f43f5e" stroke-opacity="0.2" stroke-width="1"/>
+  <!-- Title -->
+  <text x="400" y="205" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="800" fill="#f43f5e" text-anchor="middle" letter-spacing="-1">RT</text>
+  <!-- Subtitle -->
+  <text x="400" y="248" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#f43f5e" text-anchor="middle" opacity="0.7">Rotten Tomatoes</text>
+  <!-- Tech pills -->
+  <rect x="180" y="272" width="440" height="30" rx="15" fill="#f43f5e" fill-opacity="0.1"/>
+  <text x="400" y="292" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#f43f5e" text-anchor="middle" opacity="0.8">Logo</text>
+  <!-- Corner dots -->
+  <circle cx="214" cy="134" r="4" fill="#f43f5e" opacity="0.4"/>
+  <circle cx="586" cy="134" r="4" fill="#f43f5e" opacity="0.4"/>
+  <circle cx="214" cy="316" r="4" fill="#f43f5e" opacity="0.4"/>
+  <circle cx="586" cy="316" r="4" fill="#f43f5e" opacity="0.4"/>
+</svg>
