@@ -170,19 +170,19 @@ export const Projects: ProjectInterface[] = [
     id: "showtime",
     companyName: "Showtime",
     type: "Personal",
-    category: ["Full Stack", "Backend"],
+    category: ["Full Stack", "Backend", "Backend"],
     shortDescription:
-      "Application de réservation de tickets pour événements avec gestion des sessions, inventaire de places et architecture NestJS robuste.",
+      "Application de gestion et suivi en temps réel des cotisations d'une association, tontine ou collecte d'événement.",
     techStack: ["Nest.js", "Typescript", "Next.js", "CSS 3"],
-    startDate: new Date("2025-03-01"),
-    endDate: new Date("2025-06-01"),
-    companyLogoImg: "/projects/portfolio/project-placeholders/showtime.svg",
+    startDate: new Date("2026-08-07"),
+    endDate: new Date("2026-06-11"),
+    companyLogoImg: "",
     pagesInfoArr: [
       {
         title: "Recherche et réservation",
         description:
           "Listing d'événements, sélection de places et workflow de réservation complet.",
-        imgArr: ["/projects/portfolio/ticketer.png"],
+        imgArr: ["/projects/portfolio/img2"],
       },
     ],
     descriptionDetails: {
@@ -198,6 +198,45 @@ export const Projects: ProjectInterface[] = [
       ],
     },
   },
+  {
+    id: "cotappli",
+    companyName: "COT'APPLI",
+    type: "Personal",
+    category: ["Full Stack", "Web Dev"],
+    shortDescription:
+      "Application de gestion de cotisations transparente pour associations, tontines et collectes.",
+    websiteLink: "https://cotappli-landing.vercel.app",
+    techStack: ["Next.js", "Typescript", "Tailwind CSS", "Nest.js"],
+    startDate: new Date("2025-08-07"),
+    endDate: new Date("2025-08-10"),
+    companyLogoImg: "/projects/portfolio/logo.png",
+    pagesInfoArr: [
+      {
+        title: "Tableau de bord des cotisations",
+        description:
+          "Vue d'ensemble des collectes et contributions avec filtres et historique.",
+        imgArr: [
+          "/projects/portfolio/img1.png",
+          "/projects/portfolio/img2.png",
+          "/projects/portfolio/img3.png",
+        ],
+      },
+    ],
+    descriptionDetails: {
+      paragraphs: [
+        "COT'APPLI facilite la gestion des cotisations en offrant un suivi transparent des contributions, échéances et bénéficiaires.",
+        "Conçue pour les associations et tontines, l'application permet de créer des collectes, suivre les paiements et générer des rapports.",
+      ],
+      bullets: [
+        "Suivi des cotisations et des membres.",
+        "Interface responsive et sécurisée.",
+      ],
+    },
+  },
 ];
 
-export const featuredProjects = Projects.slice(0, 3);
+export const featuredProjects = (() => {
+  const cot = Projects.find((p) => p.id === "cotappli");
+  const others = Projects.filter((p) => p.id !== "cotappli").slice(0, 2);
+  return cot ? [cot, ...others] : Projects.slice(0, 3);
+})();
