@@ -34,7 +34,7 @@ export const Projects: ProjectInterface[] = [
     type: "Personal",
     category: ["Full Stack", "Web Dev"],
     shortDescription:
-      "Application web de gestion de notes interactives permettant la création, modification et suppression de notes en temps réel.",
+      "Application de prise de notes avec liste de publications, consultation détaillée et actions de modification et suppression.",
     websiteLink: "https://post-it-xi.vercel.app",
     githubLink: "https://github.com/morycoulibaly/Post-it",
     techStack: ["Next.js", "Typescript", "Tailwind CSS", "Firebase"],
@@ -46,13 +46,13 @@ export const Projects: ProjectInterface[] = [
         title: "Notes en un coup d'œil",
         description:
           "Tableau de bord interactif offrant un aperçu des notes et des actions rapides.",
-        imgArr: ["/projects/portfolio/add_post-it.png"],
+        imgArr: ["/projects/portfolio/add_post-it.svg"],
       },
       {
         title: "Édition et organisation",
         description:
           "Création, modification et suppression de notes avec synchronisation instantanée via Firebase.",
-        imgArr: ["/projects/portfolio/cart_post-it.png"],
+        imgArr: ["/projects/portfolio/cart_post-it.svg"],
       },
     ],
     descriptionDetails: {
@@ -63,7 +63,7 @@ export const Projects: ProjectInterface[] = [
       bullets: [
         "Création, modification et suppression de notes en temps réel (Firebase).",
         "Interface claire avec regroupement et recherche rapide des notes.",
-        "Authentification utilisateur et persistance des données.",
+        "Accès à la création d'une note depuis la navigation principale.",
         "Design responsive adapté mobile et desktop.",
       ],
     },
@@ -74,95 +74,31 @@ export const Projects: ProjectInterface[] = [
     type: "Personal",
     category: ["Frontend", "Web Dev", "UI/UX"],
     shortDescription:
-      "Dashboard analytique moderne permettant la visualisation de données avec graphiques interactifs et authentification.",
-    websiteLink: "https://dashboard-two-delta-46.vercel.app",
+      "Dashboard personnalisable pour suivre des widgets météo par ville et les gérer depuis un espace centralisé.",
+    websiteLink: "https://dashboard-two-delta-46.vercel.app/dashboard",
     githubLink: "https://github.com/morycoulibaly/dashboard",
     techStack: ["React", "Nest.js", "CSS 3"],
     startDate: new Date("2026-05-01"),
     endDate: new Date("2026-05-01"),
-    companyLogoImg: "/projects/portfolio/dashboard.png",
+    companyLogoImg: "/projects/portfolio/dashboard.svg",
     pagesInfoArr: [
       {
         title: "Vue d'ensemble",
         description:
-          "Page d'aperçu du dashboard avec KPI, graphiques et tableaux de données interactifs.",
-        imgArr: ["/projects/portfolio/dashboard.png"],
+          "Espace personnalisé avec ajout de widgets météo par ville, suivi du nombre de widgets actifs et suppression individuelle.",
+        imgArr: [],
       },
     ],
     descriptionDetails: {
       paragraphs: [
-        "Dashboard analytique React conçu pour la visualisation claire et efficace de données métier via des graphiques et indicateurs clés.",
-        "Le projet intègre un système d'authentification, des filtres dynamiques et une interface épurée construite sans dépendance à un framework CSS tiers.",
+        "Dashboard web personnalisé qui rassemble des widgets météo pour différentes villes. L'espace affiche un accueil utilisateur et les données météo sous forme de cartes consultables.",
+        "Le formulaire permet de choisir un type de widget, saisir une ville puis l'ajouter au tableau de bord. Chaque widget peut ensuite être supprimé individuellement.",
       ],
       bullets: [
-        "Graphiques interactifs et tableaux de bord avec indicateurs KPI.",
-        "Système d'authentification et gestion des accès.",
-        "Filtres et tri dynamique des données.",
-        "Interface responsive construite avec React et CSS pur.",
-      ],
-    },
-  },
-  {
-    id: "yowl",
-    companyName: "YOWL",
-    type: "Personal",
-    category: ["Full Stack", "Web Dev"],
-    shortDescription:
-      "Réseau social Full-Stack permettant les interactions entre utilisateurs : publications, profils et authentification via une architecture MVC moderne.",
-    techStack: ["Next.js", "Nest.js", "Typescript", "Tailwind CSS"],
-    startDate: new Date("2024-06-01"),
-    endDate: new Date("2024-12-01"),
-    companyLogoImg: "/projects/portfolio/project-placeholders/YOWL.svg",
-    pagesInfoArr: [
-      {
-        title: "Fil d'actualité",
-        description:
-          "Interface principale avec publications, likes et interactions entre utilisateurs.",
-        imgArr: ["/projects/portfolio/YOWL.png"],
-      },
-    ],
-    descriptionDetails: {
-      paragraphs: [
-        "YOWL est un réseau social Full-Stack développé avec Next.js côté frontend et NestJS côté backend, permettant aux utilisateurs de publier du contenu, interagir et gérer leur profil.",
-        "Le projet suit une architecture MVC stricte avec séparation frontend/backend, authentification JWT et gestion des relations entre utilisateurs.",
-      ],
-      bullets: [
-        "Authentification JWT, gestion des sessions et des profils.",
-        "Système de publications, likes et interactions en temps réel.",
-        "Architecture MVC avec API REST NestJS et interface Next.js.",
-        "Base de données relationnelle avec ORM pour la gestion des entités.",
-      ],
-    },
-  },
-  {
-    id: "rotten-tomatoes",
-    companyName: "Rotten Tomatoes",
-    type: "Personal",
-    category: ["Frontend", "Full Stack"],
-    shortDescription:
-      "Plateforme de découverte de films intégrant l'API TMDB avec authentification sécurisée, recherche avancée et gestion des favoris.",
-    techStack: ["Next.js", "Typescript", "Tailwind CSS", "Prisma"],
-    startDate: new Date("2024-09-01"),
-    endDate: new Date("2025-01-01"),
-    companyLogoImg: "/projects/portfolio/project-placeholders/rotten_logo.svg",
-    pagesInfoArr: [
-      {
-        title: "Catalogue films",
-        description:
-          "Recherche, filtres et fiches détaillées utilisant l'API TMDB en temps réel.",
-        imgArr: ["/projects/portfolio/Rotten_tomatoes.png"],
-      },
-    ],
-    descriptionDetails: {
-      paragraphs: [
-        "Plateforme de découverte de films construite avec Next.js et TypeScript, intégrant l'API TMDB pour afficher films, séries et informations détaillées en temps réel.",
-        "Le projet inclut un système d'authentification via NextAuth, une gestion des favoris persistée avec Prisma/SQLite et une interface inspirée des grandes plateformes de streaming.",
-      ],
-      bullets: [
-        "Intégration complète de l'API TMDB : recherche, filtres, fiches détaillées.",
-        "Authentification sécurisée avec NextAuth (Google, credentials).",
-        "Gestion des favoris persistée avec Prisma ORM et SQLite.",
-        "Interface responsive avec Tailwind CSS et animations fluides.",
+        "Widgets météo configurés par ville.",
+        "Ajout de widgets depuis un formulaire intégré.",
+        "Compteur du nombre de widgets actifs et suppression des widgets.",
+        "Interface React connectée à une API Nest.js (stack déclarée).",
       ],
     },
   },
@@ -170,9 +106,10 @@ export const Projects: ProjectInterface[] = [
     id: "showtime",
     companyName: "Showtime",
     type: "Personal",
-    category: ["Full Stack", "Backend", "Backend"],
+    category: ["Full Stack", "Backend"],
     shortDescription:
-      "Application de gestion et suivi en temps réel des cotisations d'une association, tontine ou collecte d'événement.",
+      "Application de billetterie pour découvrir des événements et réserver sa place en ligne.",
+    websiteLink: "https://ticketer-ife6.onrender.com/",
     techStack: ["Nest.js", "Typescript", "Next.js", "CSS 3"],
     startDate: new Date("2026-08-07"),
     endDate: new Date("2026-06-11"),
@@ -182,7 +119,7 @@ export const Projects: ProjectInterface[] = [
         title: "Recherche et réservation",
         description:
           "Listing d'événements, sélection de places et workflow de réservation complet.",
-        imgArr: ["/projects/portfolio/img2"],
+        imgArr: [],
       },
     ],
     descriptionDetails: {
@@ -204,7 +141,7 @@ export const Projects: ProjectInterface[] = [
     type: "Personal",
     category: ["Full Stack", "Web Dev"],
     shortDescription:
-      "Application de gestion de cotisations transparente pour associations, tontines et collectes.",
+      "Landing page de gestion de tontines et collectes : progression visible, versements et statut des membres en temps réel.",
     websiteLink: "https://cotappli-landing.vercel.app",
     techStack: ["Next.js", "Typescript", "Tailwind CSS", "Nest.js"],
     startDate: new Date("2025-08-07"),
@@ -214,7 +151,7 @@ export const Projects: ProjectInterface[] = [
       {
         title: "Tableau de bord des cotisations",
         description:
-          "Vue d'ensemble des collectes et contributions avec filtres et historique.",
+          "L'aperçu public montre une collecte à 64 %, le montant atteint et le statut de versement de chaque membre.",
         imgArr: [
           "/projects/portfolio/img1.png",
           "/projects/portfolio/img2.png",
@@ -224,19 +161,20 @@ export const Projects: ProjectInterface[] = [
     ],
     descriptionDetails: {
       paragraphs: [
-        "COT'APPLI facilite la gestion des cotisations en offrant un suivi transparent des contributions, échéances et bénéficiaires.",
-        "Conçue pour les associations et tontines, l'application permet de créer des collectes, suivre les paiements et générer des rapports.",
+        "COT'APPLI centralise les cotisations de tontines, associations et collectes. La landing page publique présente le suivi de la progression et des versements sans obliger les membres à créer un compte.",
+        "L'organisateur crée un groupe, enregistre les versements puis partage un lien public. L'état des membres — à jour ou en attente — se met à jour au fil de la collecte.",
       ],
       bullets: [
-        "Suivi des cotisations et des membres.",
-        "Interface responsive et sécurisée.",
+        "Groupes et objectifs de collecte partageables par lien public.",
+        "Enregistrement des montants, dates et modes de paiement.",
+        "Progression de collecte et statut des membres visibles en temps réel.",
+        "Connexion Google pour l'organisateur ; aucun compte requis pour les membres.",
       ],
     },
   },
 ];
 
-export const featuredProjects = (() => {
-  const cot = Projects.find((p) => p.id === "cotappli");
-  const others = Projects.filter((p) => p.id !== "cotappli").slice(0, 2);
-  return cot ? [cot, ...others] : Projects.slice(0, 3);
-})();
+// Show the most recently started projects first, matching the project listing.
+export const featuredProjects = [...Projects]
+  .sort((a, b) => b.startDate.getTime() - a.startDate.getTime())
+  .slice(0, 3);

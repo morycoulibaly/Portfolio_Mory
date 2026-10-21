@@ -11,8 +11,8 @@ export const siteConfig = {
     templateRepo: "https://github.com/morycoulibaly/portfolio",
   },
   ogImage: "https://portfolio-mory-jade.vercel.app/og-image.png",
-  iconIco: "/profile-img.jpg",
-  logoIcon: "/profile-img.jpg",
+  iconIco: "/favicon.svg",
+  logoIcon: "/favicon.svg",
   keywords: [
     "Mory Coulibaly",
     "Developpeur Fullstack Junior",

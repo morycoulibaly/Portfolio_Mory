@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
-import { AnimatedSection } from "@/components/common/animated-section";
 import { Icons } from "@/components/common/icons";
 import { Button } from "@/components/ui/button";
 import { ExperienceInterface } from "@/config/experience";
@@ -37,80 +37,26 @@ const Timeline: React.FC<TimelineProps> = ({ experiences }) => {
     return dateB.getTime() - dateA.getTime();
   });
 
-  return (
-    <div className="space-y-4">
-      {sortedExperiences.map((experience, index) => (
-        <AnimatedSection
-          key={experience.id}
-          delay={0.1 * (index + 1)}
-          direction="up"
-        >
-          <div className="w-full p-4 sm:p-6 bg-background border border-border rounded-lg transition-all duration-300">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-              <div className="flex items-start gap-4 flex-1 min-w-0">
-                {experience.logo && (
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg border-2 border-border overflow-hidden bg-white flex-shrink-0">
-                    <Image
-                      src={experience.logo}
-                      alt={experience.company}
-                      width={64}
-                      height={64}
-                      className="w-full h-full object-contain p-2"
-                    />
-                  </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground">
-                      {experience.position}
-                    </h3>
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-primary/10 text-primary border border-primary/20 w-fit">
-                      {getDurationText(
-                        experience.startDate,
-                        experience.endDate
-                      )}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm font-medium text-muted-foreground">
-                      {experience.company}
-                    </span>
-                    {experience.companyUrl && (
-                      <a
-                        href={experience.companyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <Icons.externalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    {experience.location}
-                  </p>
-                  <p className="text-sm text-muted-foreground line-clamp-2">
-                    {experience.description[0]}
-                  </p>
-                </div>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="rounded-lg w-full sm:w-auto"
-                asChild
-              >
-                <Link href={`/experience/${experience.id}`}>
-                  View Details
-                  <Icons.chevronRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </AnimatedSection>
-      ))}
-    </div>
-  );
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start center", "end center"] });
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  return <div className="experience-timeline" ref={timelineRef} style={{ position: "relative" }}>
+    <div className="experience-line"><div className="experience-line-track" /><motion.div className="experience-line-progress" style={{ scaleY: lineScale, transformOrigin: "top" }} /></div>
+    {sortedExperiences.map((experience, index) => <motion.article key={experience.id} className="experience-entry" initial={{ opacity: 0, y: 55, rotateX: 5 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .75, delay: index * .08, ease: [.22, 1, .36, 1] }} whileHover={reduceMotion ? undefined : { rotateY: index % 2 ? -1.5 : 1.5, z: 14 }}>
+      <div className="experience-node"><span>0{index + 1}</span></div>
+      <div className="experience-card-3d">
+        <div className="experience-card-top"><span className="experience-date">{getDurationText(experience.startDate, experience.endDate)}</span><span className="experience-index">CHAPTER 0{index + 1}</span></div>
+        <div className="experience-card-main">
+          <div className="experience-logo-orbit" aria-hidden="true"><div className="experience-logo-ring" /><span className="experience-logo">{String(index + 1).padStart(2, "0")}</span></div>
+          <div className="experience-card-copy"><p className="experience-company">{experience.company} · {experience.location}</p><h2>{experience.position}</h2><p className="experience-description">{experience.description[0]}</p><div className="experience-skill-cloud">{experience.skills.slice(0, 5).map((skill, skillIndex) => <motion.span key={skill} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: .18 + skillIndex * .07 }}>{skill}</motion.span>)}</div></div>
+          <div className="experience-card-action"><Link href={`/experience/${experience.id}`} aria-label={`Découvrir ${experience.position}`}>↗</Link></div>
+        </div>
+        <div className="experience-card-bottom"><span>PARCOURS PROFESSIONNEL</span><Link href={`/experience/${experience.id}`}>Voir cette étape <Icons.chevronRight className="h-4 w-4" /></Link></div>
+      </div>
+    </motion.article>)}
+  </div>;
 };
 
 export default Timeline;

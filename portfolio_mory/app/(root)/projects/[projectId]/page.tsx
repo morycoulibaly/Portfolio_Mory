@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 
 import { Icons } from "@/components/common/icons";
 import ProjectDescription from "@/components/projects/project-description";
+import { ProjectMotionStage } from "@/components/projects/project-motion-stage";
+import { ProjectLivePreview } from "@/components/projects/project-live-preview";
 import { buttonVariants } from "@/components/ui/button";
 import ChipContainer from "@/components/ui/chip-container";
 import CustomTooltip from "@/components/ui/custom-tooltip";
@@ -26,7 +28,7 @@ export default async function Project({ params }: ProjectPageProps) {
   }
 
   return (
-    <article className="container relative max-w-3xl py-6 lg:py-10">
+    <article className="project-detail container relative max-w-3xl py-6 lg:py-10">
       <Link
         href="/projects"
         className={cn(
@@ -87,14 +89,18 @@ export default async function Project({ params }: ProjectPageProps) {
         </div>
       </div>
 
-      <Image
+      <ProjectMotionStage id={project.id} name={project.companyName} stack={project.techStack} />
+
+      {project.websiteLink && <ProjectLivePreview name={project.companyName} url={project.websiteLink} />}
+
+      {project.companyLogoImg ? <Image
         src={project.companyLogoImg}
         alt={project.companyName}
         width={720}
         height={405}
         className="my-8 rounded-md border bg-muted transition-colors"
         priority
-      />
+      /> : <div className="project-detail-visual-fallback" aria-label={`Visuel ${project.companyName}`}><span>{project.companyName}</span></div>}
 
       <div className="mb-7 ">
         <h2 className="inline-block font-heading text-3xl leading-tight lg:text-3xl mb-2">

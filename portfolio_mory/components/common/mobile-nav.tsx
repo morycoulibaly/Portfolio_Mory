@@ -1,4 +1,4 @@
-import { Norican } from "next/font/google";
+import localFont from "next/font/local";
 import Link from "next/link";
 import * as React from "react";
 
@@ -11,11 +11,8 @@ interface MobileNavProps {
   children?: React.ReactNode;
 }
 
-const norican = Norican({
-  weight: ["400"],
-  style: ["normal"],
-  subsets: ["latin"],
-  display: "swap",
+const norican = localFont({
+  src: "../../assets/fonts/CalSans-SemiBold.woff2",
 });
 
 export function MobileNav({ items, children }: MobileNavProps) {

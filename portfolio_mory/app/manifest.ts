@@ -12,14 +12,14 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#000000",
     icons: [
       {
-        src: "/profile-img.jpg",
-        sizes: "64x64",
-        type: "image/jpeg",
+        src: "/favicon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
       },
       {
-        src: "/profile-img.jpg",
-        sizes: "64x64",
-        type: "image/jpeg",
+        src: "/favicon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
         purpose: "maskable",
       },
     ],

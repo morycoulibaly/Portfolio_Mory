@@ -55,18 +55,31 @@ export function ContactForm() {
         body: JSON.stringify(values),
       });
 
-      form.reset();
-
-      if (response.status === 200) {
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
         storeModal.onOpen({
-          title: "Thankyou!",
+          title: "Envoi impossible",
           description:
-            "Votre message a bien ete recu. Merci pour votre contact, je vous repondrai rapidement.",
-          icon: Icons.successAnimated,
+            result?.error ?? "Votre message n'a pas pu être envoyé. Réessayez plus tard.",
+          icon: Icons.warning,
         });
+        return;
       }
+
+      form.reset();
+      storeModal.onOpen({
+        title: "Merci !",
+        description:
+          "Votre message a bien été envoyé. Je vous répondrai rapidement.",
+        icon: Icons.successAnimated,
+      });
     } catch (err) {
       console.log("Err!", err);
+      storeModal.onOpen({
+        title: "Erreur de connexion",
+        description: "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+        icon: Icons.warning,
+      });
     }
   }
 
