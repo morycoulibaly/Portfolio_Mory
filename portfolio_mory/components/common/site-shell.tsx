@@ -29,7 +29,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   const handleInternalNavigation = (event: React.MouseEvent<HTMLDivElement>) => {
     const target = event.target as HTMLElement;
-    const anchor = target.closest("a[href]");
+    const anchor = target.closest<HTMLAnchorElement>("a[href]");
     if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
     const destination = new URL(anchor.href, window.location.href);
     if (destination.origin === window.location.origin && destination.pathname !== path && !reducedMotion) setLoading(true);
