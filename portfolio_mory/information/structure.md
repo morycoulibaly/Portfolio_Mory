@@ -43,11 +43,9 @@ This is the folder structure of the whole application
 │ │ ├── icons.tsx
 │ │ ├── main-nav.tsx
 │ │ ├── mobile-nav.tsx
-│ │ ├── mode-toggle.tsx
 │ │ ├── page-container.tsx
 │ │ ├── page-header.tsx
 │ │ ├── site-footer.tsx
-│ │ └── theme-provider.tsx
 │ ├── contact
 │ │ └── github-redirect-card.tsx
 │ ├── contributions
