@@ -41,11 +41,8 @@ This is the folder structure of the whole application
 │ │ ├── analytics.tsx
 │ │ ├── animated-section.tsx
 │ │ ├── icons.tsx
-│ │ ├── main-nav.tsx
-│ │ ├── mobile-nav.tsx
 │ │ ├── page-container.tsx
 │ │ ├── page-header.tsx
-│ │ ├── site-footer.tsx
 │ ├── contact
 │ │ └── github-redirect-card.tsx
 │ ├── contributions
