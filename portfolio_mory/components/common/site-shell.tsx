@@ -15,8 +15,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const reducedMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => { setMenuOpen(false); }, [path]);
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
   useEffect(() => {
     if (!loading) return;
     const timer = window.setTimeout(() => setLoading(false), reducedMotion ? 0 : 520);
@@ -35,7 +44,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     if (destination.origin === window.location.origin && destination.pathname !== path && !reducedMotion) setLoading(true);
   };
 
-  return <div className="site-shell" id="top">
+  return <div className="site-shell" data-theme={theme} id="top">
     <div className="site-grain" aria-hidden="true" />
     <header className="site-header">
       <Link href="/" className="site-brand" onClick={navigate} aria-label="Mory Coulibaly, accueil"><span>MC</span><small>FULL-STACK<br />DEVELOPER</small></Link>
@@ -43,6 +52,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <nav className={menuOpen ? "site-nav is-open" : "site-nav"} aria-label="Navigation principale">
         {links.map(([label, href], index) => <Link key={href} href={href} onClick={navigate} className={path === href || (href !== "/" && path.startsWith(`${href}/`)) ? "is-current" : ""}><span>0{index + 1}</span>{label}</Link>)}
       </nav>
+      <button
+        className="theme-toggle"
+        type="button"
+        onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+        aria-label={theme === "dark" ? "Passer au mode clair" : "Passer au mode sombre"}
+        aria-pressed={theme === "light"}
+        title={theme === "dark" ? "Passer au mode clair" : "Passer au mode sombre"}
+      >
+        <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
+        <span>{theme === "dark" ? "Mode clair" : "Mode sombre"}</span>
+      </button>
       <a className="site-availability" href="mailto:mory.coulibaly@epitech.eu"><i /> Disponible pour un stage</a>
     </header>
     <AnimatePresence>
