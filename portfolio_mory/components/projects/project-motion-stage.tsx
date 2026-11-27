@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 
 const scenes: Record<string, { label: string; title: string; tags: string[]; type: string }> = {
+  aurea: { label: "Collection Hiver 2026", title: "La matière\nprend vie.", tags: ["Montres", "Bagues", "Chaînes"], type: "orbit" },
   cotappli: { label: "Paiements & suivi", title: "Chaque contribution,\nà sa place.", tags: ["Collectes", "Membres", "Temps réel"], type: "collection" },
   dashboard: { label: "Widgets météo", title: "La météo\nde vos villes.", tags: ["Widgets", "Météo", "Personnalisable"], type: "weather" },
   "post-it": { label: "Notes synchronisées", title: "Les idées\nprennent forme.", tags: ["Créer", "Organiser", "Partager"], type: "notes" },

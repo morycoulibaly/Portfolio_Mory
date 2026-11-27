@@ -29,6 +29,39 @@ export interface ProjectInterface {
 
 export const Projects: ProjectInterface[] = [
   {
+    id: "aurea",
+    companyName: "AUREA",
+    type: "Personal",
+    category: ["Frontend", "Web Dev", "3D Modeling"],
+    shortDescription:
+      "Expérience immersive pour une maison d'accessoires de beauté et de haute fantaisie, pensée autour d'une collection hiver 2026.",
+    websiteLink: "https://aurea-ochre.vercel.app/",
+    techStack: ["Three.js", "WebGL"],
+    startDate: new Date("2026-11"),
+    endDate: new Date("2026-11"),
+    companyLogoImg: "/projects/aurea-home.gif",
+    pagesInfoArr: [
+      {
+        title: "Une collection mise en scène",
+        description:
+          "La page d'accueil présente les montres, bagues et chaînes dans une direction artistique dorée, avec une ouverture animée et une scène 3D interactive.",
+        imgArr: [],
+      },
+    ],
+    descriptionDetails: {
+      paragraphs: [
+        "AUREA est une expérience web conceptuelle qui imagine la vitrine numérique d'une maison d'accessoires de beauté et de haute fantaisie.",
+        "Le projet explore la présentation d'une collection hiver 2026 à travers une interface éditoriale immersive, des animations d'ouverture et une mise en scène 3D pensée pour donner du relief à l'univers de la marque.",
+      ],
+      bullets: [
+        "Direction artistique inspirée de l'ochre, du métal et de la haute fantaisie.",
+        "Présentation de montres, bagues et chaînes dans une collection saisonnière.",
+        "Expérience d'ouverture animée avec scène 3D et rendu WebGL.",
+        "Navigation responsive adaptée aux écrans desktop et mobile.",
+      ],
+    },
+  },
+  {
     id: "post-it",
     companyName: "Post-it",
     type: "Personal",
@@ -40,7 +73,7 @@ export const Projects: ProjectInterface[] = [
     techStack: ["Next.js", "Typescript", "Tailwind CSS", "Firebase"],
     startDate: new Date("2025-04"),
     endDate: new Date("2025-04"),
-    companyLogoImg: "/projects/portfolio/project-placeholders/post-it-logo.svg",
+    companyLogoImg: "/projects/post-it-home.gif",
     pagesInfoArr: [
       {
         title: "Notes en un coup d'œil",
@@ -80,7 +113,7 @@ export const Projects: ProjectInterface[] = [
     techStack: ["React", "Nest.js", "CSS 3"],
     startDate: new Date("2026-05-01"),
     endDate: new Date("2026-05-01"),
-    companyLogoImg: "/projects/portfolio/dashboard.svg",
+    companyLogoImg: "/projects/dashboard-home.png",
     pagesInfoArr: [
       {
         title: "Vue d'ensemble",
@@ -113,7 +146,7 @@ export const Projects: ProjectInterface[] = [
     techStack: ["Nest.js", "Typescript", "Next.js", "CSS 3"],
     startDate: new Date("2026-08-07"),
     endDate: new Date("2026-06-11"),
-    companyLogoImg: "",
+    companyLogoImg: "/projects/showtime-home.gif",
     pagesInfoArr: [
       {
         title: "Recherche et réservation",
@@ -146,7 +179,7 @@ export const Projects: ProjectInterface[] = [
     techStack: ["Next.js", "Typescript", "Tailwind CSS", "Nest.js"],
     startDate: new Date("2025-08-07"),
     endDate: new Date("2025-08-10"),
-    companyLogoImg: "/projects/portfolio/logo.png",
+    companyLogoImg: "/projects/cotappli-home.gif",
     pagesInfoArr: [
       {
         title: "Tableau de bord des cotisations",
